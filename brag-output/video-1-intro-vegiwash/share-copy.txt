@@ -1,0 +1,1 @@
+VegiWash hadir dengan antarmuka Material You adaptif, telemetri pH dan turbidity langsung di Neon Postgres, serta ditemani maskot Vegi. Pantau mesin pencucian sayuran Anda dari laptop maupun ponsel tanpa ribet.

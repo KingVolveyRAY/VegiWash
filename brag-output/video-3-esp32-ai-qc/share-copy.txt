@@ -1,0 +1,1 @@
+Salin firmware ESP32, hubungkan sensor pH dan turbidity langsung ke Neon Postgres, lalu pantau skor kebersihan kamera serta ringkasan LCD 20x4 dari satu aplikasi Next.js siap deploy di Vercel.

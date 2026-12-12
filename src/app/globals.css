@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --md-bg: #f4faf5;
+  --md-surface-low: #ebf5ed;
+  --md-surface: #e0efe4;
+  --md-surface-high: #d4e8da;
+  --md-card: #ffffff;
+  --md-border: #c4decb;
+  --md-on-surface: #0f291a;
+  --md-on-surface-variant: #345441;
+  --md-primary: #126e43;
+  --md-primary-hover: #0e5936;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #b9f3ce;
+  --md-on-primary-container: #06381f;
+  --md-secondary: #0b6b8a;
+  --md-secondary-hover: #085670;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #c5eefa;
+  --md-on-secondary-container: #043345;
+  --md-accent: #9a5706;
+  --md-on-accent: #ffffff;
+  --md-accent-container: #ffe3b8;
+  --md-on-accent-container: #3d2100;
+  --md-danger: #b91c1c;
+  --md-danger-container: #fee2e2;
+  --md-on-danger-container: #7f1d1d;
+  --md-nav-bg: rgba(244, 250, 245, 0.84);
+  --md-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+  --md-bg: #0b1410;
+  --md-surface-low: #101d17;
+  --md-surface: #16261f;
+  --md-surface-high: #1e332a;
+  --md-card: #14231c;
+  --md-border: #284437;
+  --md-on-surface: #e6f4ea;
+  --md-on-surface-variant: #a2c4b0;
+  --md-primary: #6fe3a4;
+  --md-primary-hover: #89ebb5;
+  --md-on-primary: #04381e;
+  --md-primary-container: #0d5231;
+  --md-on-primary-container: #c0f7d4;
+  --md-secondary: #6cd8f7;
+  --md-secondary-hover: #8ce2fb;
+  --md-on-secondary: #033545;
+  --md-secondary-container: #0a4e66;
+  --md-on-secondary-container: #cef1fc;
+  --md-accent: #ffbd59;
+  --md-on-accent: #3f2200;
+  --md-accent-container: #5c3400;
+  --md-on-accent-container: #ffe5bd;
+  --md-danger: #f87171;
+  --md-danger-container: #4c1414;
+  --md-on-danger-container: #fecaca;
+  --md-nav-bg: rgba(11, 20, 16, 0.84);
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--md-bg);
+  color: var(--md-on-surface);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--md-bg);
+  color: var(--md-on-surface);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 280ms var(--md-easing), color 280ms var(--md-easing);
+}
+
+/* Accessible high-contrast focus indicator (R-32) */
+:focus-visible {
+  outline: 2.5px solid var(--md-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Material 3 Expressive Tonal Surfaces */
+.md-card {
+  background-color: var(--md-card);
+  border: 1px solid var(--md-border);
+  border-radius: 26px;
+  transition: border-color 240ms var(--md-easing), background-color 240ms var(--md-easing);
+}
+
+.md-card-tonal {
+  background-color: var(--md-surface-low);
+  border: 1px solid var(--md-border);
+  border-radius: 28px;
+}
+
+.md-panel {
+  background-color: var(--md-surface-low);
+  border: 1px solid var(--md-border);
+  border-radius: 18px;
+}
+
+/* Subtle light shimmer sweep reserved strictly for primary interactive CTAs (R-13 focus accent) */
+.shimmer-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shimmer-cta::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 48%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: shimmer-sweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer-sweep {
+  0%, 62% {
+    left: -65%;
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+/* Ambient organic water-caustic drift behind hero */
+@keyframes water-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-water-drift {
+  animation: water-drift 11s ease-in-out infinite;
+}
+
+/* Gentle breathing float for mascot Vegi */
+@keyframes vegi-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.4deg);
+  }
+}
+
+.animate-vegi-float {
+  animation: vegi-float 4.6s ease-in-out infinite;
+}
+
+/* Camera sensor scan line */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(450%);
+  }
+}
+
+.camera-scan-line {
+  position: absolute;
+  inset-inline: 0;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, rgba(108, 216, 247, 0.24), transparent);
+  animation: scan-sweep 4.5s linear infinite;
+  pointer-events: none;
+}
+
+/* Live telemetry marquee */
+@keyframes ticker-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: ticker-marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Tabular figures for live sensor metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Slider in Material You Expressive style */
+input[type="range"].md-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--md-surface-high);
+  cursor: pointer;
+}
+
+input[type="range"].md-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--md-primary);
+  border: 3px solid var(--md-card);
+  box-shadow: 0 2px 8px rgba(15, 41, 26, 0.22);
+  transition: transform 150ms var(--md-easing);
+}
+
+input[type="range"].md-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].md-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--md-primary);
+  border: 3px solid var(--md-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-cta::after,
+  .animate-water-drift,
+  .animate-vegi-float,
+  .camera-scan-line,
+  .marquee-track {
+    animation: none !important;
+  }
+}
