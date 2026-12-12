@@ -67,11 +67,13 @@ public/media/
     │   └── Part-3-ESP32-LCD-Inspeksi-Visual.jpg
     └── showcase/                                        # Gambar promosi siap upload
         ├── landscape/                                   # 1920x1080 (GitHub, YouTube, LinkedIn)
+        │   ├── 00-VegiWash-Hero-Showcase-Landscape.png  # Poster utama 3-phone fan (apa itu VegiWash)
         │   ├── 01-VegiWash-Overview-Light-Landscape.png
         │   ├── 02-VegiWash-DarkMode-MaterialYou-Landscape.png
         │   ├── 03-VegiWash-Live-Dashboard-Console-Landscape.png
         │   └── 04-VegiWash-ESP32-Firmware-Landscape.png
         └── portrait/                                    # 1080x1920 9:16 (Instagram & TikTok)
+            ├── 00-VegiWash-Hero-Showcase-Portrait-IG-TikTok.png  # Poster utama 3-phone fan (IG/TikTok)
             ├── 01-VegiWash-Intro-Portrait-IG-TikTok.png
             ├── 02-VegiWash-Live-Console-Portrait-IG-TikTok.png
             ├── 03-VegiWash-Riwayat-QC-Portrait-IG-TikTok.png
@@ -81,6 +83,10 @@ public/media/
 ---
 
 ## Galeri Showcase VegiWash
+
+### Poster Utama VegiWash v2.0 (3-Phone Fan Showcase)
+
+![VegiWash v2.0 Hero Showcase Landscape](public/media/images/showcase/landscape/00-VegiWash-Hero-Showcase-Landscape.png)
 
 ### Format Landscape (1920x1080 · Presentasi, GitHub, YouTube)
 
