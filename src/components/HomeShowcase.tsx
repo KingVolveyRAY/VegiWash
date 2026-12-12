@@ -88,27 +88,30 @@ const STAGE_ORDER: DemoStage[] = ["washing", "sterilizing", "drying", "done"];
 const VIDEO_STORIES = [
   {
     id: "intro",
-    title: "Kenalan dengan VegiWash",
+    part: "Part 1",
+    title: "Part 1: Kenalan dengan VegiWash",
     duration: "37 detik",
     summary: "Vegi memperkenalkan ruang kendali Material You, telemetri pH dan kekeruhan air, serta tema adaptif terang dan gelap.",
-    src: "/videos/vegiwash-intro.mp4",
-    poster: "/videos/vegiwash-intro.jpg",
+    src: "/media/videos/Part-1-Intro-VegiWash.mp4",
+    poster: "/media/images/thumbnails/Part-1-Intro-VegiWash.jpg",
   },
   {
     id: "pipeline",
-    title: "Alur 4 Tahap Otomasi",
+    part: "Part 2",
+    title: "Part 2: Alur 4 Tahap Otomasi",
     duration: "37 detik",
     summary: "Lihat perpindahan mulus dari pencucian motor DC, sterilisasi konveyor UV-C, hingga pengeringan blower.",
-    src: "/videos/vegiwash-pipeline.mp4",
-    poster: "/videos/vegiwash-pipeline.jpg",
+    src: "/media/videos/Part-2-Pipeline-4-Tahap-Otomasi.mp4",
+    poster: "/media/images/thumbnails/Part-2-Pipeline-4-Tahap-Otomasi.jpg",
   },
   {
     id: "hardware",
-    title: "ESP32, LCD & Inspeksi Visual",
+    part: "Part 3",
+    title: "Part 3: ESP32, LCD & Inspeksi Visual",
     duration: "38 detik",
     summary: "Cara menghubungkan mikrokontroler ESP32, tampilan LCD 20x4, dan inspeksi kebersihan kamera ke database Neon.",
-    src: "/videos/vegiwash-esp32-ai.mp4",
-    poster: "/videos/vegiwash-esp32-ai.jpg",
+    src: "/media/videos/Part-3-ESP32-LCD-Inspeksi-Visual.mp4",
+    poster: "/media/images/thumbnails/Part-3-ESP32-LCD-Inspeksi-Visual.jpg",
   },
 ];
 
@@ -564,7 +567,7 @@ export function HomeShowcase() {
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="font-mono text-xs font-semibold text-[var(--md-primary)]">
-                        Video 0{idx + 1}
+                        {vid.part}
                       </span>
                       <span className="text-xs text-[var(--md-on-surface-variant)]">{vid.duration}</span>
                     </div>

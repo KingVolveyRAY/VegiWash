@@ -92,8 +92,8 @@ async def main():
         await page.get_by_test_id("video-pick-pipeline").click()
         await page.wait_for_timeout(200)
         vid_src = await page.get_by_test_id("showcase-video-player").get_attribute("src")
-        assert vid_src and "vegiwash-pipeline.mp4" in vid_src, f"Unexpected video src: {vid_src}"
-        click_log.append("Home video gallery -> switched active player to vegiwash-pipeline.mp4")
+        assert vid_src and "Part-2-Pipeline-4-Tahap-Otomasi.mp4" in vid_src, f"Unexpected video src: {vid_src}"
+        click_log.append("Home video gallery -> switched active player to Part-2-Pipeline-4-Tahap-Otomasi.mp4")
 
         # 2. Register flow -> Dashboard
         await page.goto(f"{BASE}/register", wait_until="networkidle")

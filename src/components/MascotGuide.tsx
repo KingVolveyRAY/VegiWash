@@ -8,15 +8,15 @@ export type MascotMood = "greet" | "monitor" | "harvest";
 
 const MASCOT_SRC: Record<MascotMood, { src: string; alt: string }> = {
   greet: {
-    src: "/mascot/vegi-greet.png",
+    src: "/media/images/mascot/vegi-01-greet.png",
     alt: "Maskot Vegi melambaikan tangan menyapa operator VegiWash",
   },
   monitor: {
-    src: "/mascot/vegi-monitor.png",
+    src: "/media/images/mascot/vegi-02-monitor.png",
     alt: "Maskot Vegi memegang tablet telemetri pH dan kekeruhan air",
   },
   harvest: {
-    src: "/mascot/vegi-harvest.png",
+    src: "/media/images/mascot/vegi-03-harvest.png",
     alt: "Maskot Vegi membawa keranjang sayuran segar hasil pencucian",
   },
 };

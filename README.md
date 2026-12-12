@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/mascot/vegi-greet.png" alt="Maskot Vegi - VegiWash" width="170" />
+<img src="public/media/images/mascot/vegi-01-greet.png" alt="Maskot Vegi - VegiWash" width="170" />
 
 # VegiWash · WashOps IoT
 
@@ -46,15 +46,67 @@
 
 ---
 
-## Video Perkenalan Bersama Maskot Vegi
+## Struktur Folder Media (Terpisah & Rapi)
 
-Tiga video perkenalan berdurasi ~37 detik dengan narasi suara natural Bahasa Indonesia (`id-ID-GadisNeural`), musik latar, efek suara, dan maskot **Vegi** tersedia langsung di halaman utama (`/`) serta di folder `brag-output/` dan `public/videos/`:
+Seluruh aset media dipisah jelas antara **video** dan **gambar** di bawah `public/media/`:
 
-| # | Judul Video | Fokus Materi | File Deliverable |
-|---|-------------|--------------|------------------|
-| 1 | **Kenalan dengan VegiWash** | Tampilan Material You, navbar adaptif, telemetri real-time, mode terang & gelap | [`public/videos/vegiwash-intro.mp4`](public/videos/vegiwash-intro.mp4) · [`brag-output/video-1-intro-vegiwash/brag.mp4`](brag-output/video-1-intro-vegiwash/brag.mp4) |
-| 2 | **Alur 4 Tahap Otomasi** | Pencucian motor DC, Auto-Stop turbidity, konveyor UV-C, dan blower pengering | [`public/videos/vegiwash-pipeline.mp4`](public/videos/vegiwash-pipeline.mp4) · [`brag-output/video-2-smart-pipeline/brag.mp4`](brag-output/video-2-smart-pipeline/brag.mp4) |
-| 3 | **ESP32, LCD & Inspeksi Visual** | Firmware ESP32, Neon Postgres, inspeksi kamera, dan ringkasan LCD I2C 20x4 | [`public/videos/vegiwash-esp32-ai.mp4`](public/videos/vegiwash-esp32-ai.mp4) · [`brag-output/video-3-esp32-ai-qc/brag.mp4`](brag-output/video-3-esp32-ai-qc/brag.mp4) |
+```text
+public/media/
+├── videos/                                              # Khusus video (berurutan Part 1 - 3)
+│   ├── Part-1-Intro-VegiWash.mp4
+│   ├── Part-2-Pipeline-4-Tahap-Otomasi.mp4
+│   └── Part-3-ESP32-LCD-Inspeksi-Visual.mp4
+└── images/                                              # Khusus gambar (per kategori)
+    ├── mascot/                                          # Maskot Vegi PNG transparan
+    │   ├── vegi-01-greet.png
+    │   ├── vegi-02-monitor.png
+    │   └── vegi-03-harvest.png
+    ├── thumbnails/                                      # Thumbnail / poster khusus video
+    │   ├── Part-1-Intro-VegiWash.jpg
+    │   ├── Part-2-Pipeline-4-Tahap-Otomasi.jpg
+    │   └── Part-3-ESP32-LCD-Inspeksi-Visual.jpg
+    └── showcase/                                        # Gambar promosi siap upload
+        ├── landscape/                                   # 1920x1080 (GitHub, YouTube, LinkedIn)
+        │   ├── 01-VegiWash-Overview-Light-Landscape.png
+        │   ├── 02-VegiWash-DarkMode-MaterialYou-Landscape.png
+        │   ├── 03-VegiWash-Live-Dashboard-Console-Landscape.png
+        │   └── 04-VegiWash-ESP32-Firmware-Landscape.png
+        └── portrait/                                    # 1080x1920 9:16 (Instagram & TikTok)
+            ├── 01-VegiWash-Intro-Portrait-IG-TikTok.png
+            ├── 02-VegiWash-Live-Console-Portrait-IG-TikTok.png
+            ├── 03-VegiWash-Riwayat-QC-Portrait-IG-TikTok.png
+            └── 04-VegiWash-ESP32-Hardware-Portrait-IG-TikTok.png
+```
+
+---
+
+## Galeri Showcase VegiWash
+
+### Format Landscape (1920x1080 · Presentasi, GitHub, YouTube)
+
+| Overview Light Mode | Dark Mode Material You |
+|---|---|
+| ![Overview Light](public/media/images/showcase/landscape/01-VegiWash-Overview-Light-Landscape.png) | ![Dark Mode](public/media/images/showcase/landscape/02-VegiWash-DarkMode-MaterialYou-Landscape.png) |
+| **Live Dashboard Console** | **ESP32 Firmware & LCD 20x4** |
+| ![Live Dashboard](public/media/images/showcase/landscape/03-VegiWash-Live-Dashboard-Console-Landscape.png) | ![ESP32 Firmware](public/media/images/showcase/landscape/04-VegiWash-ESP32-Firmware-Landscape.png) |
+
+### Format Portrait (1080x1920 · Siap Upload Instagram & TikTok)
+
+| 01 · Intro | 02 · Live Console Dark | 03 · Riwayat & CSV | 04 · ESP32 & LCD |
+|---|---|---|---|
+| ![IG 01](public/media/images/showcase/portrait/01-VegiWash-Intro-Portrait-IG-TikTok.png) | ![IG 02](public/media/images/showcase/portrait/02-VegiWash-Live-Console-Portrait-IG-TikTok.png) | ![IG 03](public/media/images/showcase/portrait/03-VegiWash-Riwayat-QC-Portrait-IG-TikTok.png) | ![IG 04](public/media/images/showcase/portrait/04-VegiWash-ESP32-Hardware-Portrait-IG-TikTok.png) |
+
+---
+
+## Video Perkenalan Bersama Maskot Vegi (Part 1 s.d. Part 3)
+
+Tiga video perkenalan berurasi ~37 detik dengan narasi suara natural Bahasa Indonesia (`id-ID-GadisNeural`), musik latar, efek suara, dan maskot **Vegi** tersedia berurutan di `public/media/videos/` dan dapat langsung diputar di halaman utama (`/`):
+
+| Urutan | Judul Video | Fokus Materi | Video & Naskah |
+|--------|-------------|--------------|----------------|
+| **Part 1** | **Intro VegiWash** | Tampilan Material You, navbar adaptif, telemetri real-time, mode terang & gelap | [`Part-1-Intro-VegiWash.mp4`](public/media/videos/Part-1-Intro-VegiWash.mp4) · [`share-copy.txt`](brag-output/Part-1-Intro-VegiWash/share-copy.txt) |
+| **Part 2** | **Pipeline 4 Tahap Otomasi** | Pencucian motor DC, Auto-Stop turbidity, konveyor UV-C, dan blower pengering | [`Part-2-Pipeline-4-Tahap-Otomasi.mp4`](public/media/videos/Part-2-Pipeline-4-Tahap-Otomasi.mp4) · [`share-copy.txt`](brag-output/Part-2-Pipeline-4-Tahap-Otomasi/share-copy.txt) |
+| **Part 3** | **ESP32, LCD & Inspeksi Visual** | Firmware ESP32, Neon Postgres, inspeksi kamera, dan ringkasan LCD I2C 20x4 | [`Part-3-ESP32-LCD-Inspeksi-Visual.mp4`](public/media/videos/Part-3-ESP32-LCD-Inspeksi-Visual.mp4) · [`share-copy.txt`](brag-output/Part-3-ESP32-LCD-Inspeksi-Visual/share-copy.txt) |
 
 ---
 

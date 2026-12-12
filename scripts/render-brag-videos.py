@@ -27,8 +27,9 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAG_ASSETS = Path(r"C:\Users\HP\.gemini\config\skills\brag\assets")
-MASCOT_DIR = ROOT / "public" / "mascot"
-PUBLIC_VIDEOS = ROOT / "public" / "videos"
+MASCOT_DIR = ROOT / "public" / "media" / "images" / "mascot"
+PUBLIC_VIDEOS = ROOT / "public" / "media" / "videos"
+PUBLIC_THUMBS = ROOT / "public" / "media" / "images" / "thumbnails"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 CHROME_CANDIDATES = [
@@ -58,9 +59,9 @@ def b64_file(path: Path) -> str:
 
 VIDEOS = [
     {
-        "slug": "video-1-intro-vegiwash",
-        "public_name": "vegiwash-intro",
-        "title": "Kenalan dengan VegiWash",
+        "slug": "Part-1-Intro-VegiWash",
+        "public_name": "Part-1-Intro-VegiWash",
+        "title": "Part 1: Kenalan dengan VegiWash",
         "music": BRAG_ASSETS / "music" / "happy-beats-business-moves-vol-1-by-ende-dot-app.mp3",
         "poster_frac": 0.87,
         "scenes": [
@@ -95,9 +96,9 @@ VIDEOS = [
         ],
     },
     {
-        "slug": "video-2-smart-pipeline",
-        "public_name": "vegiwash-pipeline",
-        "title": "Alur 4 Tahap Otomasi",
+        "slug": "Part-2-Pipeline-4-Tahap-Otomasi",
+        "public_name": "Part-2-Pipeline-4-Tahap-Otomasi",
+        "title": "Part 2: Alur 4 Tahap Otomasi",
         "music": BRAG_ASSETS / "music" / "happy-beats-business-moves-vol-10-by-ende-dot-app.mp3",
         "poster_frac": 0.86,
         "scenes": [
@@ -132,9 +133,9 @@ VIDEOS = [
         ],
     },
     {
-        "slug": "video-3-esp32-ai-qc",
-        "public_name": "vegiwash-esp32-ai",
-        "title": "ESP32, LCD & Inspeksi Visual",
+        "slug": "Part-3-ESP32-LCD-Inspeksi-Visual",
+        "public_name": "Part-3-ESP32-LCD-Inspeksi-Visual",
+        "title": "Part 3: ESP32, LCD & Inspeksi Visual",
         "music": BRAG_ASSETS / "music" / "happy-beats-business-moves-vol-12-by-ende-dot-app.mp3",
         "poster_frac": 0.86,
         "scenes": [
@@ -790,15 +791,15 @@ async def produce_video(video_cfg: dict, browser, mascots: dict[str, str]):
         stderr=subprocess.DEVNULL,
     )
 
-    # Copy deliverables to public/videos so the VegiWash web gallery plays them natively!
+    # Save deliverables directly to separated public/media/videos & public/media/images/thumbnails
+    PUBLIC_THUMBS.mkdir(parents=True, exist_ok=True)
     pub_mp4 = PUBLIC_VIDEOS / f"{video_cfg['public_name']}.mp4"
-    pub_jpg = PUBLIC_VIDEOS / f"{video_cfg['public_name']}.jpg"
+    pub_jpg = PUBLIC_THUMBS / f"{video_cfg['public_name']}.jpg"
     shutil.copy2(final_mp4, pub_mp4)
     shutil.copy2(poster_jpg, pub_jpg)
 
-    size_mb = final_mp4.stat().st_size / (1024 * 1024)
-    print(f"  DONE -> {final_mp4.relative_to(ROOT)} ({size_mb:.2f} MB) + poster baked as frame 0")
-    print(f"  Copied to -> {pub_mp4.relative_to(ROOT)}")
+    size_mb = pub_mp4.stat().st_size / (1024 * 1024)
+    print(f"  DONE -> {pub_mp4.relative_to(ROOT)} ({size_mb:.2f} MB) + thumb -> {pub_jpg.relative_to(ROOT)}")
 
 
 async def main():
@@ -807,9 +808,9 @@ async def main():
     print(f"Using ffmpeg:  {FFMPEG}")
 
     mascots = {
-        "greet": b64_file(MASCOT_DIR / "vegi-greet.png"),
-        "monitor": b64_file(MASCOT_DIR / "vegi-monitor.png"),
-        "harvest": b64_file(MASCOT_DIR / "vegi-harvest.png"),
+        "greet": b64_file(MASCOT_DIR / "vegi-01-greet.png"),
+        "monitor": b64_file(MASCOT_DIR / "vegi-02-monitor.png"),
+        "harvest": b64_file(MASCOT_DIR / "vegi-03-harvest.png"),
     }
 
     async with async_playwright() as pw:
