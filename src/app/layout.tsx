@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import "lenis/dist/lenis.css";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
@@ -56,7 +57,9 @@ export default function RootLayout({
       className={`${bricolage.variable} ${jakarta.variable} ${plexMono.variable}`}
     >
       <body className="antialiased min-h-screen">
-        <Providers>{children}</Providers>
+        <Providers>
+          <div className="min-h-screen overflow-x-clip">{children}</div>
+        </Providers>
       </body>
     </html>
   );

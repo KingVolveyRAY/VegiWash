@@ -9,7 +9,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
-      <MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 280, damping: 26 }}>
+      <MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 360, damping: 28 }}>
         <AuthProvider>
           <SmoothScroll>{children}</SmoothScroll>
           <Toaster

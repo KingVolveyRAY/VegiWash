@@ -91,13 +91,13 @@ export function PipelineStages({
       <div className="relative">
         <div className="hidden sm:block absolute top-7 left-10 right-10 h-1.5 rounded-full bg-[var(--md-surface-high)] overflow-hidden">
           <motion.div
-            className="h-full rounded-full"
+            className="h-full w-full origin-left rounded-full will-change-transform"
             style={{
               background: "linear-gradient(90deg, var(--md-secondary), var(--md-primary))",
             }}
             initial={false}
-            animate={{ width: `${progressPct}%` }}
-            transition={{ type: "spring", stiffness: 160, damping: 24 }}
+            animate={{ scaleX: progressPct / 100 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
           />
         </div>
 
@@ -112,7 +112,7 @@ export function PipelineStages({
             const content = (
               <div
                 className={cn(
-                  "flex flex-col items-center text-center p-3.5 rounded-2xl border transition-all",
+                  "flex flex-col items-center text-center p-3.5 rounded-2xl border transition-[background-color,border-color,color] duration-200",
                   isActive
                     ? "bg-[var(--md-primary-container)]/65 border-[var(--md-primary)]"
                     : isPast

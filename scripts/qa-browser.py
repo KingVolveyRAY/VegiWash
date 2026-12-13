@@ -76,12 +76,19 @@ async def main():
         await page.get_by_test_id("theme-toggle-btn").click()
         await page.wait_for_timeout(300)
 
-        # Scroll down & verify shrinking navbar pill + interactive pipeline tabs
-        await page.evaluate("() => window.scrollTo(0, 750)")
-        await page.wait_for_timeout(500)
+        # Scroll down using REAL mouse-wheel input (motion-engineering QA Section 5)
+        await page.mouse.move(720, 450)
+        for _ in range(4):
+            await page.mouse.wheel(0, 240)
+            await page.wait_for_timeout(140)
+        await page.wait_for_timeout(550)
+        normal_scroll_y = await page.evaluate("() => window.scrollY")
+        has_lenis_cls = await page.evaluate("() => document.documentElement.classList.contains('lenis')")
+        assert normal_scroll_y > 150, f"Mouse wheel did not scroll in normal mode! scrollY={normal_scroll_y}"
+        assert has_lenis_cls, "Lenis class not active in normal motion mode"
         nav_cls = await page.get_by_test_id("app-header").get_attribute("class") or ""
         assert "rounded-full" in nav_cls, f"Navbar did not shrink to floating pill on scroll: {nav_cls}"
-        click_log.append("Scroll (/) -> Navbar morphed into floating translucent pill")
+        click_log.append(f"Normal mouse-wheel scroll (/) -> Lenis active, scrollY={round(normal_scroll_y)}px, navbar floating pill")
 
         for st in ["sterilizing", "drying", "done"]:
             await page.get_by_test_id(f"home-stage-{st}").click()
@@ -188,6 +195,34 @@ async def main():
         await page.get_by_test_id("logout-btn").click()
         await page.wait_for_url("**/login", timeout=8000)
         click_log.append("Logout -> cleared session & redirected to /login")
+
+        # 9. Reduced-Motion Guard QA (motion-engineering Section 2 & 5):
+        # Verify Lenis is NEVER mounted and real mouse-wheel scrolls freely!
+        rm_ctx = await browser.new_context(
+            viewport={"width": 1440, "height": 900},
+            reduced_motion="reduce",
+        )
+        rm_page = await rm_ctx.new_page()
+        rm_page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+        rm_page.on("pageerror", lambda err: page_errors.append(str(err)))
+        await rm_page.goto(f"{BASE}/", wait_until="networkidle")
+        await rm_page.wait_for_timeout(400)
+        rm_has_lenis = await rm_page.evaluate("() => document.documentElement.classList.contains('lenis')")
+        assert not rm_has_lenis, "Lenis MUST NOT mount when prefers-reduced-motion: reduce is enabled!"
+        await rm_page.mouse.move(720, 450)
+        for _ in range(4):
+            await rm_page.mouse.wheel(0, 240)
+            await rm_page.wait_for_timeout(80)
+        await rm_page.wait_for_timeout(200)
+        rm_scroll_y = await rm_page.evaluate("() => window.scrollY")
+        assert rm_scroll_y > 150, f"Scroll is FROZEN under reduced-motion! scrollY={rm_scroll_y}"
+        # Verify route navigation resets scroll to 0 without errors
+        await rm_page.goto(f"{BASE}/arduino", wait_until="networkidle")
+        await rm_page.wait_for_timeout(250)
+        rm_reset_y = await rm_page.evaluate("() => window.scrollY")
+        assert rm_reset_y == 0, f"Scroll did not reset on route change: {rm_reset_y}"
+        await rm_ctx.close()
+        click_log.append(f"Reduced-motion QA -> Lenis unmounted (lenis={rm_has_lenis}), native mouse-wheel scrollY={round(rm_scroll_y)}px, route reset=0")
 
         await browser.close()
 

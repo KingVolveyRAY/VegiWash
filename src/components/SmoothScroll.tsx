@@ -2,59 +2,84 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
-import { useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ScrollTriggerSync() {
-  useLenis(() => {
-    ScrollTrigger.update();
+export function refreshScrollTriggers() {
+  if (typeof window === "undefined") return;
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
   });
-  return null;
 }
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
-  const [reduced, setReduced] = useState(false);
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    let updateLenis: ((time: number) => void) | null = null;
+
+    const teardown = () => {
+      if (updateLenis) {
+        gsap.ticker.remove(updateLenis);
+        updateLenis = null;
+      }
+      if (lenisRef.current) {
+        lenisRef.current.off("scroll", ScrollTrigger.update);
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+      }
+    };
+
+    const setup = () => {
+      teardown();
+      // Reduced-Motion Guard: never instantiate Lenis when prefers-reduced-motion is active
+      if (mq.matches) return;
+
+      const lenis = new Lenis({
+        autoRaf: false,
+        lerp: 0.09,
+        smoothWheel: true,
+        syncTouch: false,
+      });
+
+      lenis.on("scroll", ScrollTrigger.update);
+
+      updateLenis = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(updateLenis);
+      gsap.ticker.lagSmoothing(0);
+      lenisRef.current = lenis;
+    };
+
+    setup();
+
+    const onPreferenceChange = () => setup();
+    mq.addEventListener("change", onPreferenceChange);
+
+    return () => {
+      mq.removeEventListener("change", onPreferenceChange);
+      teardown();
+    };
   }, []);
 
+  // Reset scroll position and recalculate ScrollTrigger geometry on route change
   useEffect(() => {
-    if (reduced) return;
-    function update(time: number) {
-      lenisRef.current?.lenis?.raf(time * 1000);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
     }
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-    return () => {
-      gsap.ticker.remove(update);
-    };
-  }, [reduced]);
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname]);
 
-  if (reduced) {
-    return <>{children}</>;
-  }
-
-  return (
-    <ReactLenis
-      root
-      ref={lenisRef}
-      options={{
-        autoRaf: false,
-        lerp: 0.1,
-        smoothWheel: true,
-        touchMultiplier: 1.4,
-      }}
-    >
-      <ScrollTriggerSync />
-      {children}
-    </ReactLenis>
-  );
+  return <>{children}</>;
 }

@@ -146,14 +146,14 @@ export function Navbar() {
   const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <header className="sticky top-0 z-50 w-full px-3 sm:px-6 transition-all duration-300 pointer-events-none">
+    <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pointer-events-none">
       <motion.div
         layout
-        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+        transition={{ type: "spring", stiffness: 360, damping: 28 }}
         className={cn(
-          "pointer-events-auto mx-auto flex items-center justify-between transition-all duration-300",
+          "pointer-events-auto mx-auto flex items-center justify-between transition-[box-shadow,background-color,color,border-color] duration-200",
           scrolled
-            ? "mt-3 max-w-5xl h-14 px-3 sm:px-4 rounded-full bg-[var(--md-nav-bg)] backdrop-blur-md border border-[var(--md-border)] shadow-[0_10px_30px_-14px_rgba(15,41,26,0.22)]"
+            ? "mt-3 max-w-5xl h-14 px-3 sm:px-4 rounded-full bg-[var(--md-nav-bg)] backdrop-blur-md border border-[var(--md-border)] shadow-[var(--md-nav-shadow)]"
             : "mt-0 max-w-[1440px] h-[72px] px-2 sm:px-3 rounded-none bg-transparent border-b border-[var(--md-border)]/70"
         )}
         data-testid="app-header"
@@ -206,7 +206,7 @@ export function Navbar() {
                 {active && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
                     className="absolute inset-0 rounded-full bg-[var(--md-primary-container)] -z-10"
                   />
                 )}

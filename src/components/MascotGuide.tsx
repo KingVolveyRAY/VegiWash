@@ -55,7 +55,7 @@ export function MascotGuide({
             initial={{ opacity: 0, scale: 0.9, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: -6 }}
-            transition={{ type: "spring", stiffness: 280, damping: 24 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
             className="relative"
           >
             <Image

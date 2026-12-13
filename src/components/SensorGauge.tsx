@@ -96,7 +96,7 @@ export function SensorGauge({
 
   const trackPath = buildArc(0, 1);
   const fillPath = pct > 0.005 ? buildArc(0, pct) : "";
-  const needle = point(angleAtPct(pct), r * 0.78);
+  const needleAngle = angleAtPct(pct);
   const decimals = max <= 14 ? 2 : unit === "% Bersih" ? 0 : 1;
 
   const spark = history.slice(-24);
@@ -117,7 +117,8 @@ export function SensorGauge({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       whileHover={{ y: -4 }}
-      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+      whileTap={{ scale: 0.99 }}
+      transition={{ type: "spring", stiffness: 360, damping: 28 }}
       className="md-card p-5 sm:p-6 flex flex-col justify-between"
       data-testid={testId}
     >
@@ -156,16 +157,23 @@ export function SensorGauge({
               strokeLinecap="round"
             />
           )}
-          <line
-            x1={cx}
-            y1={cy}
-            x2={needle.x}
-            y2={needle.y}
-            stroke={style.stroke}
-            strokeWidth="3"
-            strokeLinecap="round"
-            style={{ transition: "x2 480ms cubic-bezier(0.2,0,0,1), y2 480ms cubic-bezier(0.2,0,0,1)" }}
-          />
+          <g
+            style={{
+              transform: `rotate(${needleAngle.toFixed(1)}deg)`,
+              transformOrigin: `${cx}px ${cy}px`,
+              transition: "transform 420ms cubic-bezier(0.2,0,0,1)",
+            }}
+          >
+            <line
+              x1={cx}
+              y1={cy}
+              x2={cx}
+              y2={cy - r * 0.78}
+              stroke={style.stroke}
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          </g>
           <circle cx={cx} cy={cy} r="7.5" fill="var(--md-card)" stroke={style.stroke} strokeWidth="2.5" />
           <circle cx={cx} cy={cy} r="2.8" fill={style.stroke} />
         </svg>

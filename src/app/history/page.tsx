@@ -25,6 +25,7 @@ import { useAuth } from "@/context/AuthContext";
 import { Navbar } from "@/components/Navbar";
 import { WordReveal } from "@/components/WordReveal";
 import { MascotGuide } from "@/components/MascotGuide";
+import { refreshScrollTriggers } from "@/components/SmoothScroll";
 import { cn, formatDuration } from "@/lib/utils";
 
 interface SessionItem {
@@ -82,6 +83,12 @@ export default function HistoryPage() {
   useEffect(() => {
     if (user) loadData();
   }, [user, loadData]);
+
+  useEffect(() => {
+    if (!loading) {
+      refreshScrollTriggers();
+    }
+  }, [loading, sessions.length]);
 
   const exportCsv = () => {
     if (!sessions.length) {

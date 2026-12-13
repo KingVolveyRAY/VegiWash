@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 import { Navbar } from "@/components/Navbar";
 import { WordReveal } from "@/components/WordReveal";
+import { refreshScrollTriggers } from "@/components/SmoothScroll";
 import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
 
@@ -364,7 +365,10 @@ export default function ArduinoPage() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setTab(item.key)}
+                    onClick={() => {
+                      setTab(item.key);
+                      refreshScrollTriggers();
+                    }}
                     data-testid={`code-tab-${item.key}`}
                     className={cn(
                       "h-10 px-4 rounded-full text-xs font-mono font-semibold inline-flex items-center gap-2 transition-colors",

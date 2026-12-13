@@ -18,6 +18,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { WordReveal } from "@/components/WordReveal";
 import { MascotGuide, type MascotMood } from "@/components/MascotGuide";
+import { refreshScrollTriggers } from "@/components/SmoothScroll";
 import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
 
@@ -223,7 +224,7 @@ export function HomeShowcase() {
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ delay: 0.18, type: "spring", stiffness: 220, damping: 24 }}
+            transition={{ delay: 0.14, type: "spring", stiffness: 360, damping: 28 }}
             className="lg:col-span-5"
           >
             <div className="md-card p-6 sm:p-8 relative overflow-hidden">
@@ -306,7 +307,10 @@ export function HomeShowcase() {
                   role="tab"
                   aria-selected={active}
                   whileTap={{ scale: 0.97 }}
-                  onClick={() => setDemoStage(key)}
+                  onClick={() => {
+                    setDemoStage(key);
+                    refreshScrollTriggers();
+                  }}
                   data-testid={`home-stage-${key}`}
                   className={cn(
                     "min-h-[46px] px-5 rounded-full font-semibold text-sm inline-flex items-center gap-2 transition-colors border",
@@ -556,10 +560,13 @@ export function HomeShowcase() {
                   <button
                     key={vid.id}
                     type="button"
-                    onClick={() => setActiveVideo(vid)}
+                    onClick={() => {
+                      setActiveVideo(vid);
+                      refreshScrollTriggers();
+                    }}
                     data-testid={`video-pick-${vid.id}`}
                     className={cn(
-                      "w-full text-left p-4 rounded-[22px] border transition-all",
+                      "w-full text-left p-4 rounded-[22px] border transition-[background-color,border-color,color] duration-200",
                       selected
                         ? "bg-[var(--md-primary-container)]/70 border-[var(--md-primary)]"
                         : "bg-[var(--md-card)] border-[var(--md-border)] hover:border-[var(--md-primary)]/60"

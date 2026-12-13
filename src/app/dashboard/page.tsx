@@ -41,6 +41,7 @@ import { MascotGuide, type MascotMood } from "@/components/MascotGuide";
 import { LiveWaveform } from "@/components/LiveWaveform";
 import { PipelineStages, type StageKey } from "@/components/PipelineStages";
 import { SensorGauge } from "@/components/SensorGauge";
+import { refreshScrollTriggers } from "@/components/SmoothScroll";
 import { cn } from "@/lib/utils";
 
 interface SensorReading {
@@ -195,6 +196,12 @@ export default function DashboardPage() {
       setInitialLoading(false);
     }
   }, [router]);
+
+  useEffect(() => {
+    if (!initialLoading) {
+      refreshScrollTriggers();
+    }
+  }, [initialLoading, chartTab]);
 
   useEffect(() => {
     if (!user) return;

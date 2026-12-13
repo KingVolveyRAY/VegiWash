@@ -28,6 +28,7 @@
   --md-danger-container: #fee2e2;
   --md-on-danger-container: #7f1d1d;
   --md-nav-bg: rgba(244, 250, 245, 0.84);
+  --md-nav-shadow: 0 10px 30px -14px rgba(15, 41, 26, 0.22);
   --md-easing: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -58,6 +59,7 @@
   --md-danger-container: #4c1414;
   --md-on-danger-container: #fecaca;
   --md-nav-bg: rgba(11, 20, 16, 0.84);
+  --md-nav-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {
@@ -66,18 +68,23 @@
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 }
 
+/* Keep html & body natively scrollable for Lenis + OS reduced-motion scroll */
+html,
+body {
+  scroll-behavior: auto !important;
+  height: auto;
+}
+
 html {
   background-color: var(--md-bg);
   color: var(--md-on-surface);
-  scroll-behavior: auto;
 }
 
 body {
   background-color: var(--md-bg);
   color: var(--md-on-surface);
   font-family: var(--font-sans);
-  overflow-x: clip;
-  transition: background-color 280ms var(--md-easing), color 280ms var(--md-easing);
+  transition: background-color 240ms var(--md-easing), color 240ms var(--md-easing);
 }
 
 /* Accessible high-contrast focus indicator (R-32) */
@@ -87,12 +94,12 @@ body {
   border-radius: 6px;
 }
 
-/* Material 3 Expressive Tonal Surfaces */
+/* Material 3 Expressive Tonal Surfaces (non-transform CSS transitions only) */
 .md-card {
   background-color: var(--md-card);
   border: 1px solid var(--md-border);
   border-radius: 26px;
-  transition: border-color 240ms var(--md-easing), background-color 240ms var(--md-easing);
+  transition: border-color 200ms var(--md-easing), background-color 200ms var(--md-easing), box-shadow 200ms var(--md-easing);
 }
 
 .md-card-tonal {
@@ -107,7 +114,7 @@ body {
   border-radius: 18px;
 }
 
-/* Subtle light shimmer sweep reserved strictly for primary interactive CTAs (R-13 focus accent) */
+/* GPU-only shimmer sweep reserved strictly for primary interactive CTAs (R-13 focus accent) */
 .shimmer-cta {
   position: relative;
   overflow: hidden;
@@ -117,34 +124,36 @@ body {
 .shimmer-cta::after {
   content: "";
   position: absolute;
-  inset: -40% auto -40% -65%;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
   width: 48%;
   background: linear-gradient(
     110deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.36) 50%,
     transparent 100%
   );
-  transform: skewX(-20deg);
+  transform: translate3d(-160%, 0, 0) skewX(-20deg);
   animation: shimmer-sweep 4.2s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes shimmer-sweep {
   0%, 62% {
-    left: -65%;
+    transform: translate3d(-160%, 0, 0) skewX(-20deg);
     opacity: 0;
   }
   72% {
     opacity: 1;
   }
   100% {
-    left: 135%;
+    transform: translate3d(340%, 0, 0) skewX(-20deg);
     opacity: 0;
   }
 }
 
-/* Ambient organic water-caustic drift behind hero */
+/* Ambient organic water-caustic drift behind hero (GPU transform only) */
 @keyframes water-drift {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -161,13 +170,13 @@ body {
   animation: water-drift 11s ease-in-out infinite;
 }
 
-/* Gentle breathing float for mascot Vegi */
+/* Gentle breathing float for mascot Vegi (GPU transform only) */
 @keyframes vegi-float {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translateY(-9px) rotate(1.4deg);
+    transform: translate3d(0, -9px, 0) rotate(1.4deg);
   }
 }
 
@@ -175,13 +184,13 @@ body {
   animation: vegi-float 4.6s ease-in-out infinite;
 }
 
-/* Camera sensor scan line */
+/* Camera sensor scan line (GPU transform only) */
 @keyframes scan-sweep {
   0% {
-    transform: translateY(-100%);
+    transform: translate3d(0, -100%, 0);
   }
   100% {
-    transform: translateY(450%);
+    transform: translate3d(0, 450%, 0);
   }
 }
 
@@ -194,13 +203,13 @@ body {
   pointer-events: none;
 }
 
-/* Live telemetry marquee */
+/* Live telemetry marquee (GPU transform only) */
 @keyframes ticker-marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
